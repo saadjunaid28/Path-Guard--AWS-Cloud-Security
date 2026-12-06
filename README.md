@@ -1,4 +1,4 @@
-# PathGuard
+# PathGuard — AWS Cloud Security
 
 PathGuard is a local-first security gate that compares Terraform plan JSON between a base branch and a pull request. It builds a compact security graph, finds entry-to-sensitive-asset paths, reports only paths added by the change, and ranks graph edges by how many new paths they affect.
 
@@ -168,3 +168,5 @@ examples/                base and vulnerable plan JSON
 terraform/               LocalStack-friendly demo fixture
 .github/workflows/       pull request integration
 ```
+# Path-Guard--AWS-Cloud-Security
+>>>>>>> 5e6c77d2c4126f2a592a871adfd312b7655a57f1
