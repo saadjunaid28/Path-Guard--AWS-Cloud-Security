@@ -1,0 +1,15 @@
+{
+  "description": "Synthetic smoke dataset only. Replace/add labeled CloudGoat and TerraGoat scenarios before claiming benchmark accuracy.",
+  "cases": [
+    {
+      "name": "public_ec2_role_to_s3",
+      "base_plan": "../examples/base-plan.json",
+      "pr_plan": "../examples/pr-plan.json",
+      "expected_new_paths": [
+        ["internet", "aws_instance.web", "aws_iam_role.web", "aws_s3_bucket.customer_data"]
+      ],
+      "checkov_findings": null,
+      "prowler_findings": null
+    }
+  ]
+}

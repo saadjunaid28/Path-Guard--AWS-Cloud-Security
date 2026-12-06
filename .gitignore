@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.env
+.env.*
+!.env.example
+.terraform/
+*.tfplan
+# Generated TerraGoat checkout and plan outputs may include sensitive values.
+/Test/
+# Local presentation/report QA renders are not source deliverables.
+/deliverables/*.png
+/deliverables/*.pdf
+/deliverables/slides/
+/deliverables/report_page_*.png
+/pr-plan.json
+/base-plan.json
+pathguard-report.md
+pathguard-report.json

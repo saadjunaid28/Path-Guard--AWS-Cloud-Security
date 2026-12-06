@@ -1,0 +1,20 @@
+{
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.customer_data",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "customer_data",
+          "values": {
+            "bucket": "pathguard-demo-customer-data",
+            "acl": "public-read",
+            "tags": {"Name": "Customer data"}
+          }
+        }
+      ]
+    }
+  }
+}

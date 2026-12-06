@@ -1,0 +1,6 @@
+{
+  "entry_points": [],
+  "crown_jewels": [],
+  "sensitivity": {},
+  "notes": "By default S3, RDS, DynamoDB, and Secrets Manager resources are treated as crown jewels. Override entry_points/crown_jewels with Terraform addresses or resource Name tags."
+}

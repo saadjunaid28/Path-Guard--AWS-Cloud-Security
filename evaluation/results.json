@@ -1,0 +1,41 @@
+{
+  "dataset": "Synthetic smoke dataset only. Replace/add labeled CloudGoat and TerraGoat scenarios before claiming benchmark accuracy.",
+  "cases": 1,
+  "metrics": {
+    "true_positive": 1,
+    "false_positive": 0,
+    "false_negative": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_discovery_rate": 0.0,
+    "runtime_seconds": 0.015719
+  },
+  "results": [
+    {
+      "name": "public_ec2_role_to_s3",
+      "expected": [
+        [
+          "internet",
+          "aws_instance.web",
+          "aws_iam_role.web",
+          "aws_s3_bucket.customer_data"
+        ]
+      ],
+      "predicted": [
+        [
+          "internet",
+          "aws_instance.web",
+          "aws_iam_role.web",
+          "aws_s3_bucket.customer_data"
+        ]
+      ],
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0,
+      "seconds": 0.015719,
+      "checkov_findings": null,
+      "prowler_findings": null
+    }
+  ]
+}

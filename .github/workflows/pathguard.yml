@@ -1,0 +1,59 @@
+name: PathGuard
+on:
+  pull_request:
+    paths:
+      - '**/*.tf'
+      - 'pathguard.example.json'
+      - '.github/workflows/pathguard.yml'
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    services:
+      localstack:
+        image: localstack/localstack:3
+        ports:
+          - 4566:4566
+        env:
+          SERVICES: s3
+        options: >-
+          --health-cmd "curl -fsS http://localhost:4566/_localstack/health || exit 1"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install '.[verify]'
+      - name: Build pull request Terraform plan
+        run: terraform -chdir=terraform init -backend=false && terraform -chdir=terraform plan -refresh=false -out=../pr.tfplan -input=false
+      - run: terraform show -json pr.tfplan > pr-plan.json
+      - name: Build base branch Terraform plan
+        shell: bash
+        run: |
+          git worktree add /tmp/pathguard-base "origin/${{ github.base_ref }}"
+          cd /tmp/pathguard-base/terraform
+          terraform init -backend=false
+          terraform plan -refresh=false -out=/tmp/pathguard-base.tfplan -input=false
+          terraform show -json /tmp/pathguard-base.tfplan > "$GITHUB_WORKSPACE/base-plan.json"
+      - name: Analyze and publish report
+        id: pathguard
+        run: pathguard --base base-plan.json --plan pr-plan.json --config pathguard.example.json --verify-localstack --output pathguard-report.md --github-output "$GITHUB_OUTPUT"
+      - name: Add report to job summary
+        if: always()
+        run: cat pathguard-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment on pull request
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('pathguard-report.md', 'utf8');
+            await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body});

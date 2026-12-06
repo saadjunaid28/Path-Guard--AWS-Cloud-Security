@@ -1,0 +1,11 @@
+{
+  "format_version": "1.2",
+  "planned_values": {"root_module": {"resources": [
+    {"address": "aws_security_group.web", "mode": "managed", "type": "aws_security_group", "name": "web", "values": {"id": "sg-web", "name": "public-web", "ingress": [{"from_port": 443, "to_port": 443, "protocol": "tcp", "cidr_blocks": ["0.0.0.0/0"], "ipv6_cidr_blocks": []}] }},
+    {"address": "aws_instance.web", "mode": "managed", "type": "aws_instance", "name": "web", "values": {"associate_public_ip_address": true, "vpc_security_group_ids": ["sg-web"], "iam_instance_profile": "web-profile", "tags": {"Name": "Public web"}}},
+    {"address": "aws_iam_instance_profile.web", "mode": "managed", "type": "aws_iam_instance_profile", "name": "web", "values": {"name": "web-profile", "role": "web-role"}},
+    {"address": "aws_iam_role.web", "mode": "managed", "type": "aws_iam_role", "name": "web", "values": {"name": "web-role", "tags": {"Name": "web-role"}}},
+    {"address": "aws_iam_role_policy.data", "mode": "managed", "type": "aws_iam_role_policy", "name": "data", "values": {"name": "read-customer-data", "role": "web-role", "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\"],\"Resource\":\"*\"}]}"}},
+    {"address": "aws_s3_bucket.customer_data", "mode": "managed", "type": "aws_s3_bucket", "name": "customer_data", "values": {"bucket": "pathguard-demo-customer-data", "acl": "private", "tags": {"Name": "Customer data"}}}
+  ]}}
+}
